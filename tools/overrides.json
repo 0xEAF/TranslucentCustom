@@ -53,5 +53,7 @@
   "messageTimestampAlt": ".alt_2i8Bfm",
   "avatarDecoration": ".avatarDecoration_2i8Bfm",
   "avatarLarge": ".avatar_2i8Bfm",
-  "channelTextArea": ".channelTextArea_2x8-Qn"
+  "channelTextArea": ".channelTextArea_2x8-Qn",
+  "addServerCard": ".addEntryCard_9dea1c",
+  "addServerCardTitle": ".addServerText_9dea1c"
 }

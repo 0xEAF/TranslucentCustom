@@ -1,0 +1,128 @@
+/*
+ *  SETTINGS GLASS — translucent window, glass cards, accent colours.
+ *  Hooks: data-* attributes + class stems (hash-change safe).
+ */
+
+$root: '[data-mana-component="layer-modal"]:has([data-settings-sidebar-item])';
+
+#{$root},
+#{$root} :is(.theme-dark, .theme-darker) {
+    /* Discord re-declares its surface tokens on .theme-darker inside the
+       modal, so override them on those elements too. */
+    --background-base-lowest:     transparent;
+    --background-base-lower:      transparent;
+    --background-base-low:        transparent;
+    --background-primary:         transparent;
+    --background-secondary:       transparent;
+    --background-tertiary:        transparent;
+    --modal-background:           transparent;
+    --chat-background-default:    transparent;
+    --background-surface-high:    hsla(0, 0%, 100%, 0.07);
+    --background-surface-higher:  hsla(0, 0%, 100%, 0.12);
+    --background-surface-highest: hsla(0, 0%, 100%, 0.18);
+    --background-mod-subtle:      hsla(0, 0%, 100%, 0.08);
+    --background-mod-normal:      hsla(0, 0%, 100%, 0.13);
+    --background-mod-strong:      hsla(0, 0%, 100%, 0.19);
+    --card-background-default:    hsla(0, 0%, 100%, 0.07);
+    --card-background-hover:      hsla(0, 0%, 100%, 0.12);
+    --card-secondary-bg:          hsla(0, 0%, 100%, 0.08);
+    --input-background-default:   hsla(0, 0%, 0%, 0.30);
+    --border-subtle:              hsla(0, 0%, 100%, 0.12);
+    --border-normal:              hsla(0, 0%, 100%, 0.20);
+    --text-link:                  hsl(var(--accent-hsl));
+    --text-brand:                 hsl(var(--accent-hsl));
+}
+
+/* ---- the window ---- */
+#{$root} {
+    background-color: var(--popout-color);
+    -webkit-backdrop-filter: blur(var(--popout-blur)) saturate(1.3);
+            backdrop-filter: blur(var(--popout-blur)) saturate(1.3);
+    border: 1px solid hsla(0, 0%, 100%, 0.14);
+    box-shadow: 0 24px 70px hsla(0, 0%, 0%, 0.5),
+                inset 0 1px 0 hsla(0, 0%, 100%, 0.14);
+
+    /* every layer inside must let the glass through */
+    :is([class^="modalContent_"], [class^="modalContentInner_"],
+        [class*="contentHeader_"], [class*="contentBody_"],
+        [class*="scroller_"], [class*="panel_"], aside, nav) {
+        background: transparent;
+    }
+    [class^="modalContentInner_"] > div,
+    aside + div { background: transparent; }
+
+    /* sidebar divider + header line */
+    aside { border-inline-end: 1px solid hsla(0, 0%, 100%, 0.12); }
+    [class*="contentHeader_"] { border-bottom: 1px solid hsla(0, 0%, 100%, 0.08); }
+
+    /* ---- sidebar items ---- */
+    [data-settings-sidebar-item] > [class^="item_"] {
+        border-radius: var(--list-item-radius);
+        transition: background-color .18s, box-shadow .18s;
+        &:hover { background-color: hsla(0, 0%, 100%, 0.10); }
+        &[class*="active_"] {
+            background-color: hsla(var(--accent-hsl), 0.22);
+            box-shadow: inset 0 0 0 1px hsla(var(--accent-hsl), 0.45);
+            color: var(--text-strong);
+        }
+    }
+    [class*="subnav_"] [class^="item_"][class*="active_"] {
+        color: hsl(var(--accent-hsl));
+    }
+
+    /* search box */
+    :has(> [data-mana-component="text-input"]) {
+        background-color: hsla(0, 0%, 0%, 0.28);
+        border: 1px solid hsla(0, 0%, 100%, 0.12);
+        border-radius: var(--input-radius);
+    }
+
+    /* ---- setting rows = glass cards ---- */
+    [class^="baseControlItem_"] {
+        background-color: hsla(0, 0%, 100%, 0.07);
+        border: 1px solid hsla(0, 0%, 100%, 0.12);
+        border-radius: var(--card-radius);
+        -webkit-backdrop-filter: blur(10px) saturate(1.4);
+                backdrop-filter: blur(10px) saturate(1.4);
+        box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.10);
+        transition: background-color .2s, border-color .2s;
+
+        &[class*="clickable_"]:hover {
+            background-color: hsla(0, 0%, 100%, 0.13);
+            border-color: hsla(var(--accent-hsl), 0.45);
+        }
+        &[class*="clickable_"]:hover svg:last-child path {
+            fill: hsl(var(--accent-hsl));
+        }
+    }
+
+    /* dividers between categories */
+    [class*="divider_"] {
+        height: 1px; border: 0;
+        background: linear-gradient(90deg, transparent, hsla(0,0%,100%,.18) 15%, hsla(0,0%,100%,.18) 85%, transparent);
+    }
+
+    /* buttons: glass, accent on hover */
+    [class^="button_"][class*="secondary_"] {
+        background-color: hsla(0, 0%, 100%, 0.12);
+        border: 1px solid hsla(0, 0%, 100%, 0.14);
+        color: var(--text-strong);
+        transition: background-color .18s, box-shadow .18s;
+        &:hover:not(:disabled) {
+            background-color: hsla(var(--accent-hsl), 0.30);
+            box-shadow: 0 0 14px hsla(var(--accent-hsl), 0.35);
+        }
+    }
+
+    /* scrollbar */
+    [class*="scroller_"] {
+        scrollbar-width: thin;
+        scrollbar-color: hsla(var(--accent-hsl), 0.5) transparent;
+    }
+
+    /* inputs */
+    input, textarea {
+        background-color: hsla(0, 0%, 0%, 0.30);
+        border-color: hsla(0, 0%, 100%, 0.14);
+    }
+}
