@@ -1,29 +1,111 @@
-# Translucence Theme - [![Paypal][paypal-logo]][paypal-url] [![GitHub][github-logo]][github-url] [![Discord][discord-logo]][discord-url]
-#### A translucent/frosted glass Discord theme
-<hr>
+# Translucent custom theme
 
-Current version: v2.0.0 (07/06/2026)
+A fork of [CapnKitten's Translucense Discord theme](https://github.com/CapnKitten/Translucence) with small edits for myself.
 
-[BetterDiscord download](https://betterdiscord.app/theme/Translucence)
+My custom config (QuickCSS):
 
-Vencord link
+```css
+:root {
+  /* BACKGROUND */
+  --app-bg: url(https://i.ibb.co/5h7854Wy/bgmVeyt.jpg);
+  --app-radius: 10px;
+  --main-content-opacity: 0.2;
+  --sidebar-opacity: 0.4;
+
+  /* ACCENT */
+  --accent-hue: 156;
+  --accent-saturation: 77.5%;
+  --accent-lightness: 47.1%;
+  --accent-opacity: 1;
+
+  /* ALERT */
+  --alert-opacity: 1;
+
+  /* REPLIES */
+  --reply-hue: 226;
+  --reply-saturation: 77.4%;
+  --reply-lightness: 61.8%;
+
+  /* MESSAGES */
+  --message-color: hsl(0,0%,0%,0.4);
+  --message-color-hover: hsl(0,0%,0%,0.55);
+
+  /* TEXTAREA */
+  --textarea-alpha: 0.1;
+  --textarea-alpha-focus: 0.15;
+
+  /* CARDS */
+  --card-color: hsl(0,0%,100%,0.1);
+  --card-color-hover: hsl(0,0%,100%,0.15);
+  --card-color-select: hsl(0,0%,100%,0.19);
+
+  /* BUTTONS */
+  --button-padding: 0 16px;
+
+  /* SWITCHES */
+  --switch-slider-color: hsla(218,4.6%,46.9%,0.85);
+  --switch-knob-color: hsl(0,0%,13%);
+
+  /* POPOUTS */
+  --popout-color: hsl(0,0%,0%,0.55);
+  --popout-blur: 8px;
+  --popout-radius: var(--app-radius);
+  --popout-shadow: 0 8px 10px 1px hsl(0,0%,0%,0.14),
+                   0 3px 14px 2px hsl(0,0%,0%,0.12),
+                   0 5px 5px -3px hsl(0,0%,0%,0.2);
+
+  /* LIQUID GLASS: NEUTRALIZE NEW EFFECTS */
+  --liquid-glass-saturation: 100%;
+  --liquid-glass-color-subtle: transparent;
+  --liquid-glass-shadow: none;
+  --glass-reflex-dark: 0;
+  --glass-reflex-light: 0;
+}
+
+@supports (color: color-mix(in lch, red, blue)) {
+  .theme-dark {
+    --channels-default: hsl(0,0%,62%);
+    --channel-icon: hsl(0,0%,62%);
+  }
+}
+
+/* RESTORE OLD BUTTON SPACING */
+
+/* Older BetterDiscord buttons */
+.bd-button,
+.bd-button-large {
+  padding-block: 0;
+}
+
+/* BetterDiscord link buttons */
+.bd-button-link {
+  --button-padding: 0 12px;
+}
+
+/* Restore the old tag-button vertical spacing */
+:is([class^="tagsButton_"], [class*=" tagsButton_"]):is(
+  [class^="tagsButtonWithCount_"],
+  [class*=" tagsButtonWithCount_"]
+) {
+  --button-padding: 0 8px;
+}
+
+/* RESTORE OLD SELECT CONTROL SPACING */
+.select_a16aea {
+  padding-block: 6px;
+  padding-inline: 12px 6px;
+}
+
+/* RESTORE OLD SELECT POPOUT SPACING */
+.popout_a16aea {
+  padding: 0 !important;
+}
+
+/* RESTORE TIGHTER SEARCH RESULTS PLACEMENT */
+:is([class^="searchResultsWrap_"], [class*=" searchResultsWrap_"]) {
+  margin: 0;
+}
 ```
-https://capnkitten.github.io/BetterDiscord/Themes/Translucence/css/source.css
-```
-
-## Previews
-
-#### Main chat area
-
-<img width="1589" height="1038" alt="Image" src="https://github.com/user-attachments/assets/b2ce3205-9f76-4b07-9a4f-bcea0aae6a31" />
-
-#### User info popout
-
-<img width="1589" height="1038" alt="Image" src="https://github.com/user-attachments/assets/149e15dc-e01b-4c5a-9363-b49944b8c586" />
-
-#### User settings
-
-<img width="1589" height="1038" alt="Image" src="https://github.com/user-attachments/assets/d44dfd9d-a2f6-46a5-bf83-9cdf0c111c4a" />
 
 ## Variables
 
